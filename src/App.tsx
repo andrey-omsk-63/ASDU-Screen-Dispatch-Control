@@ -97,6 +97,7 @@ export interface Fazer {
   area: number;
   id: number; // ID в системе
   faza: number;
+  fazaPt: number;
   fazaSist: number;
   fazaSistOld: number;
   fazaZU: number; // 0 - отправлено ЖМ, ОС, ЛР или КУ (10,11,0,9)
@@ -267,6 +268,8 @@ const App = () => {
           ActionOnTflight(data);
           break;
         case "phases":
+          //console.log("phases:", data);
+
           let flagChange = 0;
           for (let j = 0; j < data.phases.length; j++) {
             for (let i = 0; i < massfaz.length; i++) {
@@ -276,6 +279,9 @@ const App = () => {
                   mf.fazaSistOld = JSON.parse(JSON.stringify(mf.fazaSist));
                 if (mf.fazaSist !== data.phases[j].phase) flagChange++;
                 mf.fazaSist = data.phases[j].phase;
+                mf.fazaPt = data.phases[j].phasetudk;
+
+                console.log("phases:", mf.fazaSist, mf.fazaPt);
               }
             }
           }

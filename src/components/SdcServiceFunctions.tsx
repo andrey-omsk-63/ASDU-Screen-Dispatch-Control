@@ -60,7 +60,7 @@ export const CenterCoordBegin = (map: any) => {
     mapp[nomMin].points.Y,
     mapp[nomMin].points.X,
     mapp[nomMax].points.Y,
-    mapp[nomMax].points.X
+    mapp[nomMax].points.X,
   );
 
   // return CenterCoord(
@@ -111,7 +111,7 @@ export const DrawCircle = (
   ymaps: any,
   mapp: any,
   massfaz: any,
-  demoLR: Array<boolean>
+  demoLR: Array<boolean>,
 ) => {
   const CircleDrawer = (massCoord: any, i: number) => {
     let myCircle = new ymaps.Circle(
@@ -125,7 +125,7 @@ export const DrawCircle = (
         strokeColor: "#9B59DA", // Цвет обводки
         strokeOpacity: 0.5, // Прозрачность обводки
         strokeWidth: 1, // Ширина обводки в пикселях
-      }
+      },
     );
     mapp.current.geoObjects.add(myCircle);
   };
@@ -152,7 +152,7 @@ export const UseFragments = (ymaps: any, mapp: any, map: any, idx: number) => {
         routeActiveStrokeWidth: 0, // толщина линии
         routeStrokeWidth: 0, // толщина линии альтернативного маршрута
         wayPointVisible: false,
-      }
+      },
     );
     mapp.current.geoObjects.add(multiRoute);
   }
@@ -332,8 +332,8 @@ export const InputDirect = (func: any, otherWork: boolean) => {
                   option.label === "● Режим Демо"
                     ? "red"
                     : option.label === "Режимы работы:"
-                    ? "blue"
-                    : "black",
+                      ? "blue"
+                      : "black",
                 cursor: option.label === "Режимы работы:" ? "none" : "pointer",
                 fontWeight: option.label === "Режимы работы:" ? 800 : 350,
               }}
@@ -428,6 +428,7 @@ export const MakeMassFaz = (idx: number, datestat: Stater, map: DateMAP) => {
     area: Number(datestat.area),
     id: Number(datestat.id), // ID в системе
     faza: 0,
+    fazaPt: 0,
     fazaSist: -1,
     fazaSistOld: -1,
     fazaZU: 0, // 0 - отправлено ЖМ, ОС, ЛР или КУ (10,11,0,9)
@@ -550,7 +551,7 @@ export const StrTablVert = (
   mode: boolean,
   xss: number,
   recLeft: string,
-  recRight: any
+  recRight: any,
 ) => {
   let coler = mode ? "black" : "#A8A8A8";
   return (
@@ -581,7 +582,7 @@ export const WaysInput = (
   VALUE: any,
   SetValue: Function,
   MIN: number,
-  MAX: number
+  MAX: number,
 ) => {
   let value = VALUE;
 
@@ -646,7 +647,7 @@ export const WaysInput = (
 export const ShiftOptimal = (
   mode: boolean,
   ChangeOptimal: Function,
-  shift: number
+  shift: number,
 ) => {
   const styleOptimalNo = {
     marginTop: shift,
@@ -758,7 +759,7 @@ const StrokaHeader = (xss: number, soob: string) => {
           {soob}
         </Grid>
       ) : (
-        <Grid item xs={xss} sx={{ textAlign: "center" }}>
+        <Grid item xs={xss} sx={{ border: 0, textAlign: "center" }}>
           <em>[{soob}]</em>
         </Grid>
       )}
@@ -770,12 +771,13 @@ export const HeaderTabl = () => {
   return (
     <Grid
       container
-      sx={{ fontSize: 14, cursor: "default", bgcolor: "#B8CBB9" }}
+      sx={{ fontSize: 12, cursor: "default", bgcolor: "#B8CBB9" }}
     >
       {StrokaHeader(0.8, "id")}
       {StrokaHeader(2.1, "Счётчик")}
-      {StrokaHeader(1.8, "Фаза")}
-      {StrokaHeader(6.0, "ДК")}
+      {StrokaHeader(1.4, "ФазаTC")}
+      {StrokaHeader(1.5, "ФазаДУ")}
+      {StrokaHeader(4.0, "ДК")}
     </Grid>
   );
 };

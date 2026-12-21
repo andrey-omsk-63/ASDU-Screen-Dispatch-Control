@@ -97,11 +97,12 @@ const SdsServisTable = (props: {}) => {
     };
 
     return massfaz.map((massf: any, id: number) => {
-      takt = massf.faza;
+      //takt = massf.faza;
+      takt = massf.fazaPt ;
       let fazaImg: null | string = null;
       for (let i = 0; i < massdk.length - 1; i++) {
         if (massdk[i].idevice === massf.idevice)
-          fazaImg = massdk[i].phSvg[takt - 1];
+          fazaImg = massdk[i].phSvg[massf.faza - 1];
       }
 
       let pictImg: any = "";
@@ -135,18 +136,23 @@ const SdsServisTable = (props: {}) => {
               <SdcFieldOfMiracles idx={id} func={ClickAddition} />
               <Grid
                 item
-                xs={0.5}
-                sx={{ textAlign: "right", padding: "3px 0 0 0" }}
+                xs={0.9}
+                sx={{ border: 0, textAlign: "right", padding: "3px 0 0 0" }}
               >
                 {takt}
               </Grid>
+              <Grid
+                item
+                xs={0.3}
+                sx={{ border: 0, textAlign: "center" }}
+              ></Grid>
               <Grid item xs={2} sx={{ border: 0, textAlign: "center" }}>
                 {pictImg}
               </Grid>
               <Grid
                 item
-                xs={5.9}
-                sx={{ fontSize: 14, padding: "3px 2px 3px 0" }}
+                xs={4.9}
+                sx={{ border: 0, fontSize: 14, padding: "3px 2px 3px 0" }}
               >
                 {massf.name}
               </Grid>

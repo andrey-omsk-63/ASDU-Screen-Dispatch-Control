@@ -43,7 +43,9 @@ let INT: Array<any> = [];
 let massMemOld: Array<number> = [];
 let needDrawCircle = false; // нужно перерисовать окружности вокруг светофора
 
-const colerCommentMain = "#E6761B"; // оранж
+//const colerCommentMain = "#E6761B"; // оранж
+const colerCommentMain = "blue"; 
+//const colerCommentMain = "#0000A8"; // тёмно синий
 let colerComment = "";
 let helpComment = "";
 const resetCounter1 =
@@ -148,6 +150,9 @@ const MainMapSdc = (props: { trigger: boolean }) => {
     if (DEMO) goodCode = false;
     if (nomIn >= 0) {
       // ранее запускался
+
+      console.log("!!!:", statusVertex, goodCode, massfaz[nomIn]);
+
       if (massfaz[nomIn].busy) {
         if (!goodCode) {
           massfaz[nomIn].busy = false;
@@ -396,6 +401,13 @@ const MainMapSdc = (props: { trigger: boolean }) => {
     backlight && DrawCircle(ymaps, mapp, massfaz, datestat.demoLR); // нарисовать окружности на запущенных светофорах
   }
 
+  // console.log(
+  //   "!!!!!!:",
+  //   typeVert,
+  //   HaveActivеVert(datestat),
+  //   datestat.counterFaza,Нажатием
+  // );
+
   return (
     <Grid container sx={{ height: "99.9vh" }}>
       <Grid item xs={12}>
@@ -432,11 +444,14 @@ const MainMapSdc = (props: { trigger: boolean }) => {
           )}
         </Grid>
       </Grid>
-      {typeVert !== 2 && !!HaveActivеVert(datestat) && clicker && (
-        <Box sx={styleServisTable}>
-          <SdsServisTable />
-        </Box>
-      )}
+      {typeVert !== 2 &&
+        !!HaveActivеVert(datestat) &&
+        clicker &&
+        datestat.counterFaza && (
+          <Box sx={styleServisTable}>
+            <SdsServisTable />
+          </Box>
+        )}
       {needSetup && <SdcSetup close={SetNeedSetup} />}
     </Grid>
   );

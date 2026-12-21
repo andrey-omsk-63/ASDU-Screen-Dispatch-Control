@@ -103,16 +103,18 @@ const SdcControlVertex = (props: {
           SendSocketDispatch(mF.idevice, 9, 9); // КУ
           SendSocketDispatch(mF.idevice, 4, 0); // закрытие id
         }
-        if (mode) datestat.massMem[nomInMass] = mF.idevice = mF.idx = -1;
+        if (mode) {
+          datestat.massMem[nomInMass] = mF.idevice = mF.idx = -1;
+          massfaz[nomInMass].active = false; // светофор деактивирован
+        }
         datestat.working = false; // свободно
-        mF.active = false; // светофор деактивирован
         dispatch(massfazCreate(massfaz));
         oldIdx = -1;
         props.setOpen(false);
       }
       dispatch(statsaveCreate(datestat));
     },
-    [datestat, clinch, props, massfaz, dispatch]
+    [datestat, clinch, props, massfaz, dispatch],
   );
   //=== инициализация ======================================
   if (datestat.first) {
@@ -151,6 +153,9 @@ const SdcControlVertex = (props: {
       needDopKnop.push(sumFaz === MaxFaz ? false : true);
     } else {
       nomInMass = nomIn; // повторное открытие
+
+      console.log("повторное открытие:", massfaz[nomInMass]);
+
       if (massfaz[nomInMass].busy && !goodCode && !clinch && !badCode) {
         massfaz[nomInMass].busy = false; // светофор не занят другим пользователем
       }
@@ -201,8 +206,8 @@ const SdcControlVertex = (props: {
       needDopKnop[nomInMass] = false;
       setTrigger(!trigger); // ререндер
     } else {
-      mF.faza = mode;
-      mF.active = true; // светофор активирован
+      massfaz[nomInMass].faza = mode;
+      massfaz[nomInMass].active = true; // светофор активирован
       datestat.stopSwitch[nomInMass] = true;
       dispatch(massfazCreate(massfaz));
       shippedKU[nomInMass] = mode === 9 ? true : false;
@@ -383,7 +388,7 @@ const SdcControlVertex = (props: {
                 </Box>
               )}
             </Grid>
-          </Grid>
+          </Grid>,
         );
       }
     }
@@ -472,7 +477,7 @@ const SdcControlVertex = (props: {
         if (ref.current && !ref.current.contains(event.target))
           handleCloseSet(0);
       },
-      [ref]
+      [ref],
     );
 
     React.useEffect(() => {
@@ -489,7 +494,7 @@ const SdcControlVertex = (props: {
         if (ref.current && !ref.current.contains(event.target))
           handleCloseSet(0);
       },
-      [ref]
+      [ref],
     );
 
     React.useEffect(() => {
