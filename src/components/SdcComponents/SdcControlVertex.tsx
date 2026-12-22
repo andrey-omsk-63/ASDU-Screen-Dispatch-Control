@@ -218,6 +218,9 @@ const SdcControlVertex = (props: {
         mF.fazaZU = mF.faza;
         if (datestat.counterFaza) datestat.massСounter[nomInMass] = INTERVAL; // массив счётчиков отправки КУ на "запущенные" светофоры
         // передана фаза
+
+        console.log("передана фаза", massfaz[nomInMass].faza, mF.fazaZU);
+
         if (datestat.timerId[nomInMass] === null) {
           datestat.timerId[nomInMass] = setInterval(() => DoTimerId(), timer);
           datestat.massInt = datestat.timerId[nomInMass];
@@ -251,6 +254,9 @@ const SdcControlVertex = (props: {
     let ch = 0; // проверка массива timerId на заполненость
     for (let i = 0; i < datestat.timerId.length; i++)
       if (datestat.timerId[i] !== null) ch++;
+
+    //console.log("DoTimerId:", datestat.timerId.length, datestat.timerId);
+
     if (!ch) return; // Нет запущенных светофоров!!!
 
     let mass = JSON.parse(JSON.stringify(datestat.timerId));
@@ -269,6 +275,7 @@ const SdcControlVertex = (props: {
     if (!DEMO) {
       if (mF.fazaZU) {
         console.log("Отправлена фаза c id", present, mF.id, mF.faza);
+
         !clinch && SendSocketDispatch(mF.idevice, 9, mF.faza);
       } // else console.log("Отправлена пустышка c id", mF.id);
     } else {

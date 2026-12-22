@@ -14,7 +14,7 @@ import { SendSocketDispatch } from "../SdcSocketFunctions";
 
 import { styleServisMenu, styleServis00 } from "../MainMapStyle";
 import { styleToDo01, styleToDo02, styleServis01 } from "../MainMapStyle";
-import { styleToDo03, styleToDo05 } from "../MainMapStyle";
+import { styleToDo03, styleToDo04, styleToDo05 } from "../MainMapStyle";
 
 let takt: any = 0;
 
@@ -98,7 +98,14 @@ const SdsServisTable = (props: {}) => {
 
     return massfaz.map((massf: any, id: number) => {
       //takt = massf.faza;
-      takt = massf.fazaPt ;
+      takt = massf.fazaSist;
+      let fs = takt === 9 ? 10 : 14;
+      if (takt === 9) takt = "Пр.такт";
+      if (takt === 10) takt = "ЖМ";
+      if (takt === 11) takt = "ОС";
+      if (takt === 12) takt = "КК";
+
+
       let fazaImg: null | string = null;
       for (let i = 0; i < massdk.length - 1; i++) {
         if (massdk[i].idevice === massf.idevice)
@@ -134,24 +141,15 @@ const SdsServisTable = (props: {}) => {
                 {massf.id}
               </Grid>
               <SdcFieldOfMiracles idx={id} func={ClickAddition} />
-              <Grid
-                item
-                xs={0.9}
-                sx={{ border: 0, textAlign: "right", padding: "3px 0 0 0" }}
-              >
+              <Grid item xs={1.4} sx={styleToDo04(fs)}>
                 {takt}
               </Grid>
-              <Grid
-                item
-                xs={0.3}
-                sx={{ border: 0, textAlign: "center" }}
-              ></Grid>
               <Grid item xs={2} sx={{ border: 0, textAlign: "center" }}>
                 {pictImg}
               </Grid>
               <Grid
                 item
-                xs={4.9}
+                xs={4.7}
                 sx={{ border: 0, fontSize: 14, padding: "3px 2px 3px 0" }}
               >
                 {massf.name}

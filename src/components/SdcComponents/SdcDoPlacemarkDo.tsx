@@ -49,9 +49,12 @@ const SdcDoPlacemarkDo = (props: {
 
   let haveСounter = nomInMass < 0 ? false : true; // взведён ли счётчик?
   if (nomInMass >= 0) {
-    FAZASIST = massfaz[nomInMass].faza;
-    let fz = massfaz[nomInMass].faza;
-    fazer = JSON.parse(JSON.stringify(massfaz[nomInMass].faza));
+    // FAZASIST = massfaz[nomInMass].faza;
+    // let fz = massfaz[nomInMass].faza;
+    // fazer = JSON.parse(JSON.stringify(massfaz[nomInMass].faza));
+    FAZASIST = massfaz[nomInMass].fazaPt;
+    let fz = massfaz[nomInMass].fazaPt;
+    fazer = JSON.parse(JSON.stringify(massfaz[nomInMass].fazaPt));
     if (fz === 0) fazer = "ЛР";
     if (fz === 10 || fz === 14) fazer = "ЖМ";
     if (fz === 11 || fz === 15) fazer = "ОС";
@@ -68,7 +71,9 @@ const SdcDoPlacemarkDo = (props: {
   if (nomInMass >= 0 && datestat.typeVert === 1) {
     for (let i = 0; i < massdk.length - 1; i++) {
       if (massdk[i].idevice === massfaz[nomInMass].idevice) {
-        fazaImg = massdk[i].phSvg[massfaz[nomInMass].faza - 1];
+        // fazaImg = massdk[i].phSvg[massfaz[nomInMass].faza - 1];
+
+        fazaImg = massdk[i].phSvg[massfaz[nomInMass].fazaPt - 1];
         if (!fazaImg) fazaImg = null;
       }
     }
@@ -111,6 +116,7 @@ const SdcDoPlacemarkDo = (props: {
     if (
       numer &&
       FAZASIST > 0 &&
+      FAZASIST !== 9 && // КУ   ==========================================================
       FAZASIST !== 10 && // ЖМ
       FAZASIST !== 14 && // ЖМ
       FAZASIST !== 11 && // ОС

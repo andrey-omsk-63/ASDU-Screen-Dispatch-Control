@@ -44,7 +44,7 @@ let massMemOld: Array<number> = [];
 let needDrawCircle = false; // нужно перерисовать окружности вокруг светофора
 
 //const colerCommentMain = "#E6761B"; // оранж
-const colerCommentMain = "blue"; 
+const colerCommentMain = "blue";
 //const colerCommentMain = "#0000A8"; // тёмно синий
 let colerComment = "";
 let helpComment = "";
@@ -368,24 +368,26 @@ const MainMapSdc = (props: { trigger: boolean }) => {
     clicker = clicka; // костылик
   }
   //=== Закрытие или перезапуск вкладки ====================
-  const handleTabClosing = () => {
+  const handleTabClosing = (event: any) => {
+    event.preventDefault();
     for (let i = 0; i < massfaz.length; i++) {
       let mf = massfaz[i];
-      if (!DEMO && mf.idevice > 0 && mf.fazaSistOld > 0 && !mf.busy) {
+      // if (!DEMO && mf.idevice > 0 && mf.fazaSistOld > 0 && !mf.busy) {
+      if (!DEMO && mf.idevice > 0 && !mf.busy) {
         SendSocketDispatch(massfaz[i].idevice, 9, 9); // КУ
         SendSocketDispatch(massfaz[i].idevice, 4, 0); // закрытие id
       }
     }
   };
 
-  const alertUser = (event: any) => handleTabClosing();
+  //const alertUser = (event: any) => handleTabClosing(event);
 
   React.useEffect(() => {
-    window.addEventListener("beforeunload", alertUser);
-    window.addEventListener("unload", handleTabClosing);
+    window.addEventListener("beforeunload", handleTabClosing);
+    //window.addEventListener("unload", handleTabClosing);
     return () => {
-      window.removeEventListener("beforeunload", alertUser);
-      window.removeEventListener("unload", handleTabClosing);
+      window.removeEventListener("beforeunload", handleTabClosing);
+      //window.removeEventListener("unload", handleTabClosing);
     };
   });
   //========================================================

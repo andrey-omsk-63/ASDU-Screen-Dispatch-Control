@@ -281,7 +281,7 @@ const App = () => {
                 mf.fazaSist = data.phases[j].phase;
                 mf.fazaPt = data.phases[j].phasetudk;
 
-                console.log("phases:", mf.fazaSist, mf.fazaPt);
+                console.log("phases:",mf.idevice, mf.fazaSist, mf.fazaPt);
               }
             }
           }

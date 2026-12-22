@@ -194,4 +194,17 @@ export const styleToDo05 = {
   fontSize: 15,
   marginTop: "-3px",
 };
+
+export const styleToDo04 = (fs: number) => {
+  const styleToDo01 = {
+    border: 0,
+    fontSize: fs,
+    paddingTop: 1.7,
+    textAlign: "center",
+    color: "#5B1080", // сиреневый
+    textShadow: "1px 1px 2px rgba(0,0,0,0.3)",
+    fontWeight: 500,
+  };
+  return styleToDo01;
+};
 //=====================================================================
