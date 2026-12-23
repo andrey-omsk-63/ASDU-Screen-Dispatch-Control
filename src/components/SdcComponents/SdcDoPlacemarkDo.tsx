@@ -46,15 +46,19 @@ const SdcDoPlacemarkDo = (props: {
   const nomInMass = datestat.massMem.indexOf(props.idx);
   let FAZASIST = -1;
   let fazer: any = 0;
+  let fz: any = 0;
 
   let haveСounter = nomInMass < 0 ? false : true; // взведён ли счётчик?
   if (nomInMass >= 0) {
-    // FAZASIST = massfaz[nomInMass].faza;
-    // let fz = massfaz[nomInMass].faza;
-    // fazer = JSON.parse(JSON.stringify(massfaz[nomInMass].faza));
-    FAZASIST = massfaz[nomInMass].fazaPt;
-    let fz = massfaz[nomInMass].fazaPt;
-    fazer = JSON.parse(JSON.stringify(massfaz[nomInMass].fazaPt));
+    if (DEMO) {
+      FAZASIST = massfaz[nomInMass].faza;
+      fz = massfaz[nomInMass].faza;
+      fazer = JSON.parse(JSON.stringify(massfaz[nomInMass].faza));
+    } else {
+      FAZASIST = massfaz[nomInMass].fazaPt;
+      fz = massfaz[nomInMass].fazaPt;
+      fazer = JSON.parse(JSON.stringify(massfaz[nomInMass].fazaPt));
+    }
     if (fz === 0) fazer = "ЛР";
     if (fz === 10 || fz === 14) fazer = "ЖМ";
     if (fz === 11 || fz === 15) fazer = "ОС";
@@ -97,7 +101,11 @@ const SdcDoPlacemarkDo = (props: {
       let mpp = mapp;
       if (DEMO) {
         mpp = "1"; // режим Демо
-        if (nomInMass >= 0) mpp = datestat.demoTlsost[nomInMass].toString();
+        if (nomInMass >= 0) {
+          mpp = datestat.demoTlsost[nomInMass].toString();
+
+          //console.log("1***:", mpp, datestat.demoTlsost);
+        }
       } else if (nomSvg > 0) mpp = nomSvg.toString();
       host = window.location.origin + "/free/img/trafficLights/" + mpp + ".svg";
       if (datestat.demoLR[nomInMass])
@@ -107,6 +115,8 @@ const SdcDoPlacemarkDo = (props: {
         host = hostt + "1.svg";
         if (nomInMass >= 0) {
           let mpp = datestat.demoTlsost[nomInMass].toString();
+
+          //console.log("2***:", mpp, datestat.demoTlsost);
           host = hostt + mpp + ".svg";
           if (datestat.demoLR[nomInMass]) host = hostt + "5.svg"; // режим ЛР
         }
@@ -173,7 +183,7 @@ const SdcDoPlacemarkDo = (props: {
                     this.rebuild();
                   }
                 },
-                this
+                this,
               );
             }
             const options = this.getData().options,
@@ -199,11 +209,11 @@ const SdcDoPlacemarkDo = (props: {
             // Зададим фигуру активной области.
             options.set("shape", circleShape);
           },
-        }
+        },
       );
       return Chips;
     },
-    [Hoster, props.ymaps?.templateLayoutFactory]
+    [Hoster, props.ymaps?.templateLayoutFactory],
   );
 
   const calculate = function (zoom: number): number {
@@ -262,7 +272,7 @@ const SdcDoPlacemarkDo = (props: {
         iconImageOffset: [iconOffset, iconOffset],
       };
     },
-    [debug, datestat.typeVert, FAZASIST]
+    [debug, datestat.typeVert, FAZASIST],
   );
 
   const getPointOptions1 = React.useCallback(() => {
@@ -284,8 +294,8 @@ const SdcDoPlacemarkDo = (props: {
     return datestat.typeVert === 2
       ? { preset: "islands#darkOrangeStretchyIcon" }
       : numer
-      ? { iconLayout: createChipsLayout(calculate, mappp.tlsost.num) }
-      : GetPointOptions0(fazaImg);
+        ? { iconLayout: createChipsLayout(calculate, mappp.tlsost.num) }
+        : GetPointOptions0(fazaImg);
   }, [
     GetPointOptions0,
     datestat.typeVert,
@@ -321,7 +331,7 @@ const SdcDoPlacemarkDo = (props: {
       badCode,
       counterFaza,
       intervalFaza,
-    ]
+    ],
   );
   return MemoPlacemarkDo;
 };

@@ -403,13 +403,6 @@ const MainMapSdc = (props: { trigger: boolean }) => {
     backlight && DrawCircle(ymaps, mapp, massfaz, datestat.demoLR); // нарисовать окружности на запущенных светофорах
   }
 
-  // console.log(
-  //   "!!!!!!:",
-  //   typeVert,
-  //   HaveActivеVert(datestat),
-  //   datestat.counterFaza,Нажатием
-  // );
-
   return (
     <Grid container sx={{ height: "99.9vh" }}>
       <Grid item xs={12}>

@@ -73,7 +73,7 @@ export let dateStat: Stater = {
   timerId: [],
   massInt: [],
   stopSwitch: [],
-  tekDemoTlsost: [],
+  tekDemoTlsost: [], // 1 - КУ 2 - Передана фаза 5 - ЛР
   needComent: false,
   typeVert: 0, // тип отображаемых CO на карте: 0 - значки СО 1 - картинка фаз 2 - номер фаз(счётчик)
   backlight: false, // подсветка запущенных светофоров

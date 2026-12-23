@@ -181,6 +181,9 @@ const SdcControlVertex = (props: {
     oldIdx = props.idx;
   } else {
     // пришла фаза
+
+    //console.log("пришла фаза");
+
     if (mF.faza === 9) {
       // передана КУ
       shippedKU[nomInMass] = true;
@@ -214,6 +217,7 @@ const SdcControlVertex = (props: {
       if (!DEMO && !clinch && mode !== 9)
         SendSocketDispatch(mF.idevice, 9, mode);
       if (mode > 8 || !mode) mF.fazaZU = 0; // ЖМ, ОС, ЛР или КУ (10,11,0,9)
+
       if (mode !== 9) {
         mF.fazaZU = mF.faza;
         if (datestat.counterFaza) datestat.massСounter[nomInMass] = INTERVAL; // массив счётчиков отправки КУ на "запущенные" светофоры
@@ -240,6 +244,7 @@ const SdcControlVertex = (props: {
           return;
         }
       }
+
       // проверка режима ЛР
       if (mode === 0) {
         datestat.demoLR[nomInMass] = true;
@@ -255,7 +260,7 @@ const SdcControlVertex = (props: {
     for (let i = 0; i < datestat.timerId.length; i++)
       if (datestat.timerId[i] !== null) ch++;
 
-    //console.log("DoTimerId:", datestat.timerId.length, datestat.timerId);
+    console.log("DoTimerId:", ch, datestat.timerId.length, datestat.timerId);
 
     if (!ch) return; // Нет запущенных светофоров!!!
 
@@ -272,6 +277,7 @@ const SdcControlVertex = (props: {
       }
     }
     let mF = massfaz[present];
+
     if (!DEMO) {
       if (mF.fazaZU) {
         console.log("Отправлена фаза c id", present, mF.id, mF.faza);
@@ -279,15 +285,33 @@ const SdcControlVertex = (props: {
         !clinch && SendSocketDispatch(mF.idevice, 9, mF.faza);
       } // else console.log("Отправлена пустышка c id", mF.id);
     } else {
-      datestat.demoTlsost[present] = 1;
+      if (!mF.active) datestat.demoTlsost[present] = 1;
+      
       if (!datestat.stopSwitch[present]) {
+        //mF.fazaSist = mF.fazaSist === 2 ? 1 : 2;
         mF.fazaSist = mF.fazaSist === 2 ? 1 : 2;
-      } else mF.fazaSist = mF.faza;
+      } else {
+        mF.fazaSist = mF.faza;
+      }
+
       dispatch(massfazCreate(massfaz));
       needRend = true;
       //setFlagPusk(!flagPusk);
     }
-    if (DEMO && mF.faza < 9 && mF.faza > 0) datestat.demoTlsost[present] = 2; // Передана фаза
+
+    //console.log("222222:", mF.fazaSist, mF.faza);
+
+    //if (DEMO && mF.faza < 9 && mF.faza > 0) datestat.demoTlsost[present] = 2;
+
+    if (DEMO && mF.faza < 9 && mF.faza > 0) {
+      // Передана фаза
+      if (
+        datestat.tekDemoTlsost[present] !== 2
+        //&& !mF.active
+      )
+        datestat.demoTlsost[present] = 2;
+    }
+
     if (DEMO) {
       if ((!mF.fazaSist && !mF.faza) || (mF.fazaSist === 9 && mF.faza === 9)) {
         if (!mF.fazaSist && !mF.faza) datestat.demoTlsost[present] = 5; // ЛР
@@ -301,7 +325,12 @@ const SdcControlVertex = (props: {
         dispatch(massfazCreate(massfaz));
         dispatch(statsaveCreate(datestat));
       }
+
+      if (mF.fazaSist && !mF.faza) props.change(mF.fazaSist); // листание фаз
     }
+
+    //console.log("333333:", datestat.demoTlsost[present]);
+
     if (
       (DEMO && mF.fazaSist === 10) || // ЖМ
       (DEMO && mF.fazaSist === 14) || // ЖМ
@@ -313,6 +342,13 @@ const SdcControlVertex = (props: {
       if (mF.fazaSist === 11 || mF.fazaSist === 15)
         datestat.demoTlsost[present] = 12; // ОС
     }
+
+    console.log(
+      "111111:",
+      datestat.tekDemoTlsost[present],
+      datestat.demoTlsost[present],
+    );
+
     if (datestat.tekDemoTlsost[present] !== datestat.demoTlsost[present]) {
       if (datestat.demoLR[present]) {
         props.change(5);
