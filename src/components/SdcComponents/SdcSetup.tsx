@@ -16,6 +16,7 @@ let flagInput = true;
 let HAVE = 0;
 
 let counterFaza = true; // наличие счётчика длительность фазы ДУ
+let counterFazaOld = true;
 let backlight = false; // подсветка запущенных светофоров
 let typeVert = 0; // тип отображаемых CO на карте: 0 - значки СО 1 - картинка фаз 2 - номер фаз(счётчик)
 let intervalFaza = 0; // Задаваемая длительность фазы ДУ (сек)
@@ -23,7 +24,7 @@ let intervalFazaDop = 0; // Увеличениение длительности 
 
 let currenciesDV: any = [];
 
-const SdcSetup = (props: { close: Function }) => {
+const SdcSetup = (props: { close: Function; change: Function }) => {
   //== Piece of Redux =======================================
   let datestat = useSelector((state: any) => {
     const { statsaveReducer } = state;
@@ -39,7 +40,7 @@ const SdcSetup = (props: { close: Function }) => {
     HAVE = 0;
     typeVert = datestat.typeVert;
     backlight = datestat.backlight;
-    counterFaza = datestat.counterFaza;
+    counterFaza = counterFazaOld = datestat.counterFaza;
     intervalFaza = datestat.intervalFaza;
     intervalFazaDop = datestat.intervalFazaDop;
     currenciesDV = PreparCurrenciesDispVert();
@@ -47,7 +48,7 @@ const SdcSetup = (props: { close: Function }) => {
   }
   //========================================================
   const [currencyDV, setCurrencyDV] = React.useState(
-    datestat.typeVert.toString()
+    datestat.typeVert.toString(),
   );
 
   const handleClose = () => {
@@ -81,7 +82,15 @@ const SdcSetup = (props: { close: Function }) => {
       window.localStorage.intervalFazaD = datestat.intervalFaza = intervalFaza; // задаваемая длительность фазы ДУ (сек)
       window.localStorage.intervalFazaDopD = datestat.intervalFazaDop =
         intervalFazaDop; // увеличениение длительности фазы ДУ (сек)
-      dispatch(statsaveCreate(datestat));
+      if (counterFaza && counterFaza !== counterFazaOld) {
+        datestat.needStartCounters = true; // нужен запуск счётчиков после настройки
+
+        console.log("нужен запуск счётчиков после настройки");
+
+        props.change(5);
+        dispatch(statsaveCreate(datestat));
+      }
+
       handleClose();
     } else handleCloseBad();
   };
@@ -131,8 +140,8 @@ const SdcSetup = (props: { close: Function }) => {
     padding: "3px 0px 0px 3px",
   };
 
-  let kv = '"'
-  let light: string = kv + 'Подсвечивать' + kv + ' запущенные светофоры';
+  let kv = '"';
+  let light: string = kv + "Подсвечивать" + kv + " запущенные светофоры";
 
   const SetupContent = () => {
     return (
@@ -144,13 +153,13 @@ const SdcSetup = (props: { close: Function }) => {
           true,
           7.7,
           "Запущенные светофоры отображаются",
-          InputFromList(handleChangeDV, currencyDV, currenciesDV)
+          InputFromList(handleChangeDV, currencyDV, currenciesDV),
         )}
         {StrTablVert(
           true,
           7.7,
           light,
-          ShiftOptimal(backlight, ChangeBacklight, -0.1)
+          ShiftOptimal(backlight, ChangeBacklight, -0.1),
         )}
 
         <Box sx={{ fontSize: 12, marginTop: 0.5, color: "#5B1080" }}>
@@ -160,7 +169,7 @@ const SdcSetup = (props: { close: Function }) => {
           true,
           7.7,
           "Задавать счётчик длительность фазы ДУ",
-          ShiftOptimal(counterFaza, ChangeCounter, -0.1)
+          ShiftOptimal(counterFaza, ChangeCounter, -0.1),
         )}
         {StrTablVert(
           counterFaza,
@@ -170,7 +179,7 @@ const SdcSetup = (props: { close: Function }) => {
             WaysInput(0, intervalFaza, SetInterval, 0, 1000)
           ) : (
             <Box sx={styleSetID}>{intervalFaza}</Box>
-          )
+          ),
         )}
         {StrTablVert(
           counterFaza,
@@ -180,7 +189,7 @@ const SdcSetup = (props: { close: Function }) => {
             WaysInput(0, intervalFazaDop, SetIntervalDop, 0, 1000)
           ) : (
             <Box sx={styleSetID}>{intervalFazaDop}</Box>
-          )
+          ),
         )}
       </>
     );

@@ -51,6 +51,7 @@ export interface Stater {
   intervalFaza: number; // Задаваемая длительность фазы ДУ (сек)
   intervalFazaDop: number; // Увеличениение длительности фазы ДУ (сек)
   busy: boolean; // надо/не надо закрывать рамку управления светофором
+  needStartCounters: boolean; // нужен/не нужен запуск счётчиков после настройки
 }
 
 export let dateStat: Stater = {
@@ -81,6 +82,7 @@ export let dateStat: Stater = {
   intervalFaza: 0, // Задаваемая длительность фазы ДУ (сек)
   intervalFazaDop: 0, // Увеличениение длительности фазы ДУ (сек)
   busy: false, // надо/не надо закрывать рамку управления светофором
+  needStartCounters: false // нужен/не нужен запуск счётчиков после настройки
 };
 
 export interface Pointer {
@@ -300,7 +302,7 @@ const App = () => {
           setTrigger(!trigger);
           break;
         case "getPhases":
-          console.log("getPhases:", data);
+          //console.log("getPhases:", data);
           dateStat.area = data.pos.area;
           dateStat.id = data.pos.id.toString();
           dateStat.phSvg = Array(8).fill(null);

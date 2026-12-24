@@ -90,6 +90,7 @@ const MainMapSdc = (props: { trigger: boolean }) => {
   const [click, setClick] = React.useState(false);
   const [clicka, setClicka] = React.useState(-1);
   const [trigger, setTrigger] = React.useState(false);
+  //const [needStartCounters, setNeedStartCounters] = React.useState(false);
   const [ymaps, setYmaps] = React.useState<YMapsApi | null>(null);
   const mapp = React.useRef<any>(null);
 
@@ -123,6 +124,8 @@ const MainMapSdc = (props: { trigger: boolean }) => {
       INT[0] = setInterval(() => DoTimerRestart(), Restart); // запуск счетчиков отправки КУ
       mapp.current.geoObjects.removeAll(); // удаление старой коллекции связей и окружностей
       needDrawCircle = true; // нужно перерисовать окружности вокруг светофора
+
+      console.log("INT:", INT);
     }
   };
 
@@ -269,8 +272,9 @@ const MainMapSdc = (props: { trigger: boolean }) => {
         DEMO = false;
         break;
       case 62: // режим Демо
-        StatusQuo((datestat.demo = DEMO = true));
+        StatusQuo(true);
         datestat.finish = false;
+        datestat.demo = DEMO = true;
         dispatch(statsaveCreate(datestat));
         break;
       case 63: // настройки
@@ -294,12 +298,30 @@ const MainMapSdc = (props: { trigger: boolean }) => {
     setDemoSost(RandomNumber(1, 1000) + demoSost); // костыль
   };
 
+  const ChangeSostCounters = (mode: number) => {
+    //     setNeedStartCounters(!needStartCounters);
+    console.log("!!!!!!Костыль", datestat.massMem, datestat.massСounter);
+
+    for (let i = 0; i < datestat.massMem.length; i++) {
+      if (datestat.massMem[i] > 0 && datestat.massСounter[i] < 0) {
+        console.log("Нужен запуск", i);
+        datestat.massСounter[i] = datestat.intervalFaza;
+      }
+    }
+
+    console.log("@@@@@@:", datestat.massMem, datestat.massСounter);
+
+    dispatch(statsaveCreate(datestat));
+  };
+
   const SetNeedSetup = (mode: boolean) => {
     needDrawCircle = true; // перерисовать окружности
     setNeedSetup(false);
   };
 
   const DoTimerRestart = () => {
+    //console.log("DoTimerRestart:",datestat.massMem, datestat.massСounter);
+
     let have = 0;
     let oldNeedComent = { ...datestat.needComent };
     datestat.needComent = false;
@@ -403,6 +425,8 @@ const MainMapSdc = (props: { trigger: boolean }) => {
     backlight && DrawCircle(ymaps, mapp, massfaz, datestat.demoLR); // нарисовать окружности на запущенных светофорах
   }
 
+  //console.log("!!!***:", control, datestat.readyFaza, needStartCounters);
+
   return (
     <Grid container sx={{ height: "99.9vh" }}>
       <Grid item xs={12}>
@@ -428,6 +452,7 @@ const MainMapSdc = (props: { trigger: boolean }) => {
                     idx={idxObj}
                     trigger={props.trigger}
                     change={ChangeDemoSost}
+                    //needStartCounters={needStartCounters}
                   />
                 )}
                 {fragments && <SdcFragments close={SetFragments} />}
@@ -447,7 +472,9 @@ const MainMapSdc = (props: { trigger: boolean }) => {
             <SdsServisTable />
           </Box>
         )}
-      {needSetup && <SdcSetup close={SetNeedSetup} />}
+      {needSetup && (
+        <SdcSetup close={SetNeedSetup} change={ChangeSostCounters} />
+      )}
     </Grid>
   );
 };

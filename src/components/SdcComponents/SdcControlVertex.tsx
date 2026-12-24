@@ -60,6 +60,7 @@ const SdcControlVertex = (props: {
   idx: number;
   trigger: boolean;
   change: Function;
+  //needStartCounters: boolean;
 }) => {
   //=== Piece of Redux =====================================
   const map = useSelector((state: any) => {
@@ -129,6 +130,7 @@ const SdcControlVertex = (props: {
     datestat.first = false;
     dispatch(statsaveCreate(datestat));
   }
+
   if (oldIdx !== props.idx && !datestat.working) {
     // открытие светофора (нового или уже ранее запущенного)
     let massFaz: Fazer = MakeMassFaz(props.idx, datestat, map);
@@ -181,9 +183,6 @@ const SdcControlVertex = (props: {
     oldIdx = props.idx;
   } else {
     // пришла фаза
-
-    //console.log("пришла фаза");
-
     if (mF.faza === 9) {
       // передана КУ
       shippedKU[nomInMass] = true;
@@ -195,12 +194,14 @@ const SdcControlVertex = (props: {
           mF.busy = false; // светофор освободился
           dispatch(massfazCreate(massfaz));
         }
+
         if (oldSistFaza[nomInMass] !== mF.fazaSist) {
           if (mF.fazaSist !== 9 && mF.fazaSist === sentParam) setSentParam(-1);
           oldSistFaza[nomInMass] = mF.fazaSist;
         }
       }
     }
+    //}
   }
   //========================================================
   const handleClick = (mode: number, dopKnop: number) => {
@@ -223,16 +224,13 @@ const SdcControlVertex = (props: {
         if (datestat.counterFaza) datestat.massСounter[nomInMass] = INTERVAL; // массив счётчиков отправки КУ на "запущенные" светофоры
         // передана фаза
 
-        console.log("передана фаза", massfaz[nomInMass].faza, mF.fazaZU);
+        //console.log("передана фаза", massfaz[nomInMass].faza, mF.fazaZU);
 
         if (datestat.timerId[nomInMass] === null) {
           datestat.timerId[nomInMass] = setInterval(() => DoTimerId(), timer);
           datestat.massInt = datestat.timerId[nomInMass];
         }
-        if (DEMO) {
-          needRend = true;
-          //setFlagPusk(!flagPusk);
-        }
+        if (DEMO) needRend = true;
       } else {
         datestat.massСounter[nomInMass] = 0; // массив счётчиков отправки КУ на "запущенные" светофоры
         // передана КУ
@@ -259,9 +257,6 @@ const SdcControlVertex = (props: {
     let ch = 0; // проверка массива timerId на заполненость
     for (let i = 0; i < datestat.timerId.length; i++)
       if (datestat.timerId[i] !== null) ch++;
-
-    console.log("DoTimerId:", ch, datestat.timerId.length, datestat.timerId);
-
     if (!ch) return; // Нет запущенных светофоров!!!
 
     let mass = JSON.parse(JSON.stringify(datestat.timerId));
@@ -280,13 +275,13 @@ const SdcControlVertex = (props: {
 
     if (!DEMO) {
       if (mF.fazaZU) {
-        console.log("Отправлена фаза c id", present, mF.id, mF.faza);
+        //console.log("Отправлена фаза c id", present, mF.id, mF.faza);
 
         !clinch && SendSocketDispatch(mF.idevice, 9, mF.faza);
       } // else console.log("Отправлена пустышка c id", mF.id);
     } else {
       if (!mF.active) datestat.demoTlsost[present] = 1;
-      
+
       if (!datestat.stopSwitch[present]) {
         //mF.fazaSist = mF.fazaSist === 2 ? 1 : 2;
         mF.fazaSist = mF.fazaSist === 2 ? 1 : 2;
@@ -296,12 +291,9 @@ const SdcControlVertex = (props: {
 
       dispatch(massfazCreate(massfaz));
       needRend = true;
-      //setFlagPusk(!flagPusk);
     }
 
     //console.log("222222:", mF.fazaSist, mF.faza);
-
-    //if (DEMO && mF.faza < 9 && mF.faza > 0) datestat.demoTlsost[present] = 2;
 
     if (DEMO && mF.faza < 9 && mF.faza > 0) {
       // Передана фаза
@@ -329,8 +321,6 @@ const SdcControlVertex = (props: {
       if (mF.fazaSist && !mF.faza) props.change(mF.fazaSist); // листание фаз
     }
 
-    //console.log("333333:", datestat.demoTlsost[present]);
-
     if (
       (DEMO && mF.fazaSist === 10) || // ЖМ
       (DEMO && mF.fazaSist === 14) || // ЖМ
@@ -342,12 +332,6 @@ const SdcControlVertex = (props: {
       if (mF.fazaSist === 11 || mF.fazaSist === 15)
         datestat.demoTlsost[present] = 12; // ОС
     }
-
-    console.log(
-      "111111:",
-      datestat.tekDemoTlsost[present],
-      datestat.demoTlsost[present],
-    );
 
     if (datestat.tekDemoTlsost[present] !== datestat.demoTlsost[present]) {
       if (datestat.demoLR[present]) {
@@ -382,8 +366,8 @@ const SdcControlVertex = (props: {
           colorKnop = colorExtra;
           bShadow = 12;
         }
-        if (mF.fazaSist === 9 && mF.fazaSistOld === i + 1) {
-          // промтакт
+        if (mF.fazaSist === 9 && mF.fazaPt === i + 1) {
+          // промтакт   // && mF.fazaSistOld === i + 1
           colorKnop = colorGolden;
           bShadow = 12;
         }
