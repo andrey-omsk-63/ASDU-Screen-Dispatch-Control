@@ -60,7 +60,6 @@ const SdcControlVertex = (props: {
   idx: number;
   trigger: boolean;
   change: Function;
-  //needStartCounters: boolean;
 }) => {
   //=== Piece of Redux =====================================
   const map = useSelector((state: any) => {
@@ -162,7 +161,6 @@ const SdcControlVertex = (props: {
         massfaz[nomInMass].busy = false; // светофор не занят другим пользователем
       }
     }
-    //console.log("Зашли", nomInMass, massfaz);
     mF = massfaz[nomInMass];
     if (!DEMO && !clinch) SendSocketDispatch(mF.idevice, 4, 1); // начало работы
     setSentParam(-1);
@@ -223,9 +221,6 @@ const SdcControlVertex = (props: {
         mF.fazaZU = mF.faza;
         if (datestat.counterFaza) datestat.massСounter[nomInMass] = INTERVAL; // массив счётчиков отправки КУ на "запущенные" светофоры
         // передана фаза
-
-        //console.log("передана фаза", massfaz[nomInMass].faza, mF.fazaZU);
-
         if (datestat.timerId[nomInMass] === null) {
           datestat.timerId[nomInMass] = setInterval(() => DoTimerId(), timer);
           datestat.massInt = datestat.timerId[nomInMass];
@@ -283,7 +278,6 @@ const SdcControlVertex = (props: {
       if (!mF.active) datestat.demoTlsost[present] = 1;
 
       if (!datestat.stopSwitch[present]) {
-        //mF.fazaSist = mF.fazaSist === 2 ? 1 : 2;
         mF.fazaSist = mF.fazaSist === 2 ? 1 : 2;
       } else {
         mF.fazaSist = mF.faza;
@@ -292,8 +286,6 @@ const SdcControlVertex = (props: {
       dispatch(massfazCreate(massfaz));
       needRend = true;
     }
-
-    //console.log("222222:", mF.fazaSist, mF.faza);
 
     if (DEMO && mF.faza < 9 && mF.faza > 0) {
       // Передана фаза
@@ -313,7 +305,6 @@ const SdcControlVertex = (props: {
         }
         needRend = true;
         datestat.stopSwitch[present] = false;
-        //setFlagPusk(!flagPusk);
         dispatch(massfazCreate(massfaz));
         dispatch(statsaveCreate(datestat));
       }
@@ -477,7 +468,7 @@ const SdcControlVertex = (props: {
     return (
       <Grid item xs={12} sx={styleServis01}>
         <Box sx={{ width: "98px", textAlign: "center" }}>
-          {!!INTERVAL && (
+          {!!INTERVAL && datestat.counterFaza && (
             <>
               <Box sx={{}}>Интервал фазы ДУ:</Box>
               <Box sx={{ textShadow: "3px 2px 3px rgba(0,0,0,0.3)" }}>

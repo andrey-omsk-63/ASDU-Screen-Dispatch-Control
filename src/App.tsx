@@ -271,7 +271,6 @@ const App = () => {
           break;
         case "phases":
           //console.log("phases:", data);
-
           let flagChange = 0;
           for (let j = 0; j < data.phases.length; j++) {
             for (let i = 0; i < massfaz.length; i++) {
@@ -282,8 +281,7 @@ const App = () => {
                 if (mf.fazaSist !== data.phases[j].phase) flagChange++;
                 mf.fazaSist = data.phases[j].phase;
                 mf.fazaPt = data.phases[j].phasetudk;
-
-                console.log("phases:",mf.idevice, mf.fazaSist, mf.fazaPt);
+                //console.log("phases:",mf.idevice, mf.fazaSist, mf.fazaPt);
               }
             }
           }

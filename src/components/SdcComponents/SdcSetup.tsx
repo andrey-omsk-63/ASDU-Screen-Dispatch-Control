@@ -83,14 +83,9 @@ const SdcSetup = (props: { close: Function; change: Function }) => {
       window.localStorage.intervalFazaDopD = datestat.intervalFazaDop =
         intervalFazaDop; // увеличениение длительности фазы ДУ (сек)
       if (counterFaza && counterFaza !== counterFazaOld) {
-        datestat.needStartCounters = true; // нужен запуск счётчиков после настройки
-
-        console.log("нужен запуск счётчиков после настройки");
-
         props.change(5);
         dispatch(statsaveCreate(datestat));
       }
-
       handleClose();
     } else handleCloseBad();
   };
